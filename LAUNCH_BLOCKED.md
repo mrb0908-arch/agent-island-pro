@@ -1,40 +1,39 @@
-# Launch blocked: notarization
+# Launch blocked: notarization (resolved)
 
-**Status of 1.0.0:** signed, not notarized.
+**Status of 1.0.0:** signed, notarized and stapled since December 9, 2026. Nothing blocks the release any more.
 
-## What is in place
+## What was wrong
 
-- Signing identity: **Developer ID Application: Michael Brown (DQCG6D4Q9N)** is in the login keychain. The app (hardened runtime, secure timestamp) and the DMG are signed with it, and `codesign --verify --deep --strict` passes on both.
+The first launch run said the App Store Connect **Issuer ID** was not stored on this Mac, and shipped 1.0.0 signed but not notarized. That was wrong. The Issuer ID is in `~/.config/team/asc/issuer.txt`, and the API key is in `~/.appstoreconnect/private_keys/`. Two other Mac apps on this machine were notarized with that same key the same night. The first run never checked how those apps notarize, which is where the answer was.
 
-## What is missing
+## How it was fixed
 
-Notarization needs App Store Connect credentials that `notarytool` can use. None are stored on this Mac:
+`scripts/release.sh` now notarizes the same way as those apps' release scripts:
 
-- There is **no `notarytool` keychain profile** (the release script looks for one named `AgentIslandNotary`; `xcrun notarytool history --keychain-profile AgentIslandNotary` answers "No Keychain password item found").
-- There is an App Store Connect API key file in `~/.appstoreconnect/private_keys/` (`AuthKey_<KEY_ID>.p8`, the key id is in the file name), but its **Issuer ID** is not stored anywhere on this Mac, and notarytool cannot use the key without it.
+```sh
+xcrun notarytool submit <file> --key <the AuthKey_….p8 file> --key-id <from its file name> --issuer "$(cat ~/.config/team/asc/issuer.txt)" --wait
+```
 
-So the exact missing item is: **the Issuer ID for that App Store Connect API key** (or, instead of the key, an Apple ID with an app-specific password for team DQCG6D4Q9N).
+It finds the key and the Issuer ID by itself and never prints the key, the key id or the Issuer ID. A stored keychain profile still works with `NOTARY_PROFILE=<name>`.
 
-## What happens without it
+The order is also the same as those two apps:
 
-Gatekeeper shows a warning on first open of a downloaded copy ("Apple could not verify…"). `spctl` reports `rejected, source=Unnotarized Developer ID`. A user can still open it once from **System Settings → Privacy & Security → Open Anyway**; the README, the landing page and the release notes all say so.
+1. Export the app with the Developer ID certificate, zip it, notarize the zip, then staple the ticket to the app.
+2. Build the DMG around the stapled app, sign it, notarize the DMG, then staple it.
+3. Check both with `stapler validate` and Gatekeeper (`spctl`).
 
-## How to finish (about five minutes)
+## Result
 
-1. Find the Issuer ID: [App Store Connect](https://appstoreconnect.apple.com) → Users and Access → Integrations → App Store Connect API. It is shown above the list of keys.
-2. Store the credentials once (the key id is the part of the file name after `AuthKey_`):
+It took one attempt, and Apple accepted both files.
 
-   ```sh
-   xcrun notarytool store-credentials AgentIslandNotary \
-     --key ~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8 \
-     --key-id <KEY_ID> \
-     --issuer <ISSUER_ID>
-   ```
+| Check | App | DMG |
+| --- | --- | --- |
+| Apple notary service | Accepted | Accepted |
+| Ticket stapled (`stapler validate`) | passes | passes |
+| Gatekeeper (`spctl`) | accepted, "Notarized Developer ID" | accepted, "Notarized Developer ID" |
 
-3. Rebuild, notarize and staple:
+The same checks pass on the app inside the mounted DMG and on a copy downloaded back from the GitHub release. The new DMG replaced the old one on the v1.0.0 release. Its SHA-256 is `b0c2e2403d994c735819765294249b4ca467483ea2c65d27f67424580ddab1cc`.
 
-   ```sh
-   cd ~/coder-projects/agent-island-pro && scripts/release.sh
-   ```
+## Still blocked elsewhere
 
-4. Replace the DMG on the release: `gh release upload v1.0.0 dist/AgentIslandPro-1.0.0.dmg dist/AgentIslandPro-1.0.0.dmg.sha256 --clobber`.
+Only the UI test is still blocked. Turning on Automation Mode needs an admin password (see `BLOCKED.md`). It does not affect the release.

@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the close's window capture is small on a phone; kept it as the one screen not shown above, since a phone cannot install the app anyway · self-review, no subagent reviews (none were requested) */
 /* Hallmark · waive 64 · Chivo Mono on labels, keys and table heads · Wayfind sets the whole page in its board face, mono is the material here */
 /* Hallmark · dismissed 23 · the $29 figure is amber on an ink plate, the Wayfind rule for figures on ink, never amber on paper */
-/* Hallmark · dismissed 58 · the 1440 window from y=3800 straddles the three questions and the close; each section alone holds under 70 words */
-/* Hallmark · dismissed render · the file:// shot cannot load the self-hosted Chivo Mono; the http shots at 127.0.0.1:8765 show it loaded */
+/* Hallmark · dismissed 58 · the 1440 window from y=600 straddles the hero's last lines and the before and after (83 words); every section alone holds 66 words or fewer */
+/* Hallmark · dismissed render · under file:// Chrome logs one failed request for chivo-mono-latin.woff2, but document.fonts reports the face loaded over file:// and http alike, and the two sets of shots are byte-identical */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -18,6 +18,7 @@ h3 { line-height: 1.15; }
 small, figcaption { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 code { font: inherit; font-weight: 500; }
 .nowrap { white-space: nowrap; }
+.sha { display: block; overflow-wrap: anywhere; }
 
 /* Skip link */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }

@@ -26,5 +26,6 @@ It also keeps a history of every session, a daily cost chart by agent and model 
 
 **4/4**
 
-macOS 14 or later, Apple silicon and Intel. Pro is $29. Checkout opens soon; until then the download is the full app. 1.0 isn’t notarized yet, so the first open goes through System Settings, Privacy & Security, Open Anyway.
+macOS 14 or later, Apple silicon and Intel. Pro is $29. Checkout opens soon; until then the download is the full app. It’s signed and notarized.
+SHA-256: b0c2e2403d994c735819765294249b4ca467483ea2c65d27f67424580ddab1cc
 https://github.com/mrb0908-arch/agent-island-pro/releases/tag/v1.0.0

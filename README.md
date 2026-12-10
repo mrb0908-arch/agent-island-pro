@@ -27,7 +27,9 @@ Version 1.0.0 · macOS 14 Sonoma or later · Apple silicon and Intel (one univer
 
 1. Download `AgentIslandPro-1.0.0.dmg` from the [v1.0.0 release](https://github.com/mrb0908-arch/agent-island-pro/releases/tag/v1.0.0).
 2. Open it and drag **Agent Island Pro** to **Applications**.
-3. The app is signed with a Developer ID but not yet notarized, so macOS blocks the first open. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. After that it opens normally.
+3. Open it from Applications. It is signed with a Developer ID and notarized by Apple, so macOS opens it like any other app you download.
+
+To check the download, run `shasum -a 256 AgentIslandPro-1.0.0.dmg` in the folder you saved it to. It should print `b0c2e2403d994c735819765294249b4ca467483ea2c65d27f67424580ddab1cc`. The same value is in the release notes and in the `.sha256` file on the release.
 
 ## Privacy
 
@@ -85,7 +87,9 @@ The images in `screenshots/` and `docs/assets/` are drawn by the app itself from
 
 ## Release
 
-`scripts/release.sh` runs both test suites, archives a universal Release build, exports it with the Developer ID certificate, runs the golden path on the exported app, builds and signs the DMG, notarizes and staples it when a `notarytool` keychain profile named `AgentIslandNotary` exists, and writes `dist/AgentIslandPro-<version>.dmg` with its SHA-256.
+`scripts/release.sh` runs both test suites, archives a universal Release build, exports it with the Developer ID certificate and runs the golden path on the exported app. It then notarizes and staples the app, builds and signs the DMG, notarizes and staples the DMG, and checks both with Gatekeeper. It writes `dist/AgentIslandPro-<version>.dmg` and its SHA-256.
+
+Notarization uses an App Store Connect API key with `notarytool`. By default the script takes the key from `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8` (the key id comes from the file name) and the issuer id from `~/.config/team/asc/issuer.txt`. `ASC_KEY_PATH`, `ASC_KEY_ID` and `ASC_ISSUER_ID` override those. `NOTARY_PROFILE=<name>` uses a stored `notarytool` keychain profile instead, and `SKIP_NOTARIZE=1` builds a signed DMG that is not notarized. The script never prints the key or the ids.
 
 ## Layout
 

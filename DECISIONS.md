@@ -68,7 +68,7 @@ Every judgment call made while building and launching Agent Island Pro 1.0.0, wi
 
 ## Release
 
-35. **Signed, not notarized.** The Developer ID Application certificate for team DQCG6D4Q9N is in the keychain, so the app and DMG are signed with the hardened runtime and a secure timestamp. Notarization needs App Store Connect credentials stored for `notarytool`, and none are stored on this Mac. Details in `LAUNCH_BLOCKED.md`.
+35. **Signed and notarized.** The app and the DMG are signed with the Developer ID Application certificate for team DQCG6D4Q9N (hardened runtime, secure timestamp), notarized by Apple and stapled. The first launch run wrongly reported that the App Store Connect issuer id was missing and shipped the DMG signed only. That was fixed the same night (see 44 to 48 and `LAUNCH_BLOCKED.md`).
 36. **DMG built with `hdiutil`** (compressed, with an Applications shortcut) and signed. No third-party DMG tools.
 37. **The release was rebuilt after the website captures were added,** so the tagged source and the shipped binary match.
 
@@ -80,3 +80,12 @@ Every judgment call made while building and launching Agent Island Pro 1.0.0, wi
 41. **Landing page design.** Built with the Hallmark skill: the Wayfind theme (grey paper, blue-black ink, Chivo Mono, square 2px borders, cobalt for the live action, amber for figures on ink), because the app is a live departures board for agent sessions. The open island hangs from the bottom edge of the nav, the way it hangs under the notch. Sections are questions a visitor would ask. Everything is self-hosted (Chivo Mono under the SIL Open Font License, licence file beside it), so the page makes no outside requests, which suits a privacy-first app.
 42. **No invented numbers on the page or in the posts.** No user counts, ratings or testimonials. The before-and-after timeline is a labelled example.
 43. **Launch posts are written, not posted.** `X_POST.md` holds the thread; posting it is Mike's step.
+
+## Notarization fix (same night)
+
+44. **Notarize the way the other Mac apps on this machine do.** That means an App Store Connect API key passed straight to `notarytool` (`--key`, `--key-id` from the key's file name, `--issuer` from `~/.config/team/asc/issuer.txt`), not a new keychain profile. It had just worked for two other Mac apps on this machine, and it needs no new secret stored anywhere. The script never prints the key or the ids. A keychain profile still works with `NOTARY_PROFILE`.
+45. **Notarize and staple the app before it goes into the DMG, then notarize and staple the DMG.** The app then carries its own ticket even when it is copied out of the disk image and opened offline. This is the same order the other two apps use.
+46. **The v1.0.0 tag stays where it is.** The app's source is unchanged since the tag. Only the release script and the launch notes changed. Moving a pushed tag rewrites history for anyone who fetched it.
+47. **The notarized DMG replaced the old one on the same release** rather than sitting beside it. With one file per version, nobody can pick the copy that isn't notarized. The old checksum was removed from every page and post.
+48. **The screenshots were rendered again from the notarized app, and the committed ones were kept.** Seven of the nine images came out byte for byte the same. The two history images differ only on an animated status dot, by at most 2 of 255 in a colour channel, which no one can see. Replacing them would change files for nothing.
+49. **The landing page now gives the SHA-256 beside the download** and answers "Will macOS let it open?" instead of explaining Open Anyway. The checksum sits on its own two lines, split into even halves, and can still break anywhere, so it never widens the page on a phone.

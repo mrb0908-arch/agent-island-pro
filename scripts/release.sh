@@ -1,11 +1,18 @@
 #!/bin/bash
 # Builds a release of Agent Island Pro: tests, archive, Developer ID
-# signature, golden-path check of the exported app, signed DMG, and (when a
-# notarytool profile exists) notarization and stapling.
+# signature, golden-path check of the exported app, notarized and stapled
+# app, signed DMG, notarized and stapled DMG, Gatekeeper check.
 #
 # Usage:
 #   scripts/release.sh
-#   NOTARY_PROFILE=AgentIslandNotary scripts/release.sh   # profile name to notarize with
+#   SKIP_NOTARIZE=1 scripts/release.sh     # signed but not notarized
+#
+# Notarization uses an App Store Connect API key, the same way the other Mac
+# apps on this machine do: ~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8,
+# the key id from that file name, and the issuer id in
+# ~/.config/team/asc/issuer.txt. Override with ASC_KEY_PATH, ASC_KEY_ID and
+# ASC_ISSUER_ID, or use a stored notarytool profile with NOTARY_PROFILE=<name>.
+# The key and the issuer id are never printed.
 #
 # Output: dist/AgentIslandPro-<version>.dmg and its .sha256 file.
 
@@ -13,10 +20,46 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION=$(sed -n -E 's/^ *MARKETING_VERSION: *"([^"]+)".*/\1/p' project.yml | head -1)
-PROFILE="${NOTARY_PROFILE:-AgentIslandNotary}"
 BUILD="build/release"
 APP_NAME="Agent Island Pro"
 DMG="dist/AgentIslandPro-${VERSION}.dmg"
+
+# Notarization credentials (empty when none are found or SKIP_NOTARIZE=1).
+NOTARY=()
+if [ "${SKIP_NOTARIZE:-0}" != "1" ]; then
+  if [ -n "${NOTARY_PROFILE:-}" ]; then
+    NOTARY=(--keychain-profile "$NOTARY_PROFILE")
+  else
+    KEY_PATH="${ASC_KEY_PATH:-$(ls "$HOME"/.appstoreconnect/private_keys/AuthKey_*.p8 2>/dev/null | head -1 || true)}"
+    KEY_ID="${ASC_KEY_ID:-$(basename "${KEY_PATH:-x}" .p8 | sed 's/^AuthKey_//')}"
+    ISSUER="${ASC_ISSUER_ID:-$(cat "$HOME/.config/team/asc/issuer.txt" 2>/dev/null || true)}"
+    ISSUER="$(printf '%s' "$ISSUER" | tr -d '[:space:]')"
+    if [ -n "${KEY_PATH:-}" ] && [ -f "$KEY_PATH" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ]; then
+      NOTARY=(--key "$KEY_PATH" --key-id "$KEY_ID" --issuer "$ISSUER")
+    fi
+  fi
+fi
+
+# Submits a file, waits, and stops the build unless Apple accepts it.
+notarize() {
+  local file="$1" label="$2"
+  local out="$BUILD/notary-$label.json" err="$BUILD/notary-$label.err"
+  echo "   submitting the $label (this usually takes a few minutes)"
+  if ! xcrun notarytool submit "$file" "${NOTARY[@]}" --wait --timeout 1h --output-format json > "$out" 2> "$err"; then
+    echo "Notarization of the $label could not be submitted:" >&2
+    sed -E 's/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}/<id>/g' "$err" | tail -5 >&2
+    exit 1
+  fi
+  local status id
+  status=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status",""))' "$out")
+  id=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("id",""))' "$out")
+  echo "   $label: $status"
+  if [ "$status" != "Accepted" ]; then
+    xcrun notarytool log "$id" "${NOTARY[@]}" "$BUILD/notary-$label-log.json" >/dev/null 2>&1 || true
+    echo "Apple did not accept the $label. Details: $BUILD/notary-$label-log.json" >&2
+    exit 1
+  fi
+}
 
 echo "== Agent Island Pro ${VERSION}"
 rm -rf "$BUILD"
@@ -49,10 +92,23 @@ APP="$BUILD/export/${APP_NAME}.app"
 codesign --verify --deep --strict --verbose=1 "$APP"
 codesign -dvv "$APP" 2>&1 | grep -E "^(Authority=Developer|TeamIdentifier|Timestamp)|flags=.*runtime" | head -5
 lipo -archs "$APP/Contents/MacOS/${APP_NAME}"
+if codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "get-task-allow"; then
+  echo "The app carries get-task-allow; notarization would reject it." >&2
+  exit 1
+fi
 
 echo "== Golden path in the exported app"
 "$APP/Contents/MacOS/${APP_NAME}" --test-mode --exit-when-done --test-report "$BUILD/golden-path-report.json" > "$BUILD/golden-path.log" 2>&1
 python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); print("golden path:", "passed" if r["passed"] else "FAILED", "-", ", ".join(s["name"] for s in r["steps"])); sys.exit(0 if r["passed"] else 1)' "$BUILD/golden-path-report.json"
+
+if [ ${#NOTARY[@]} -gt 0 ]; then
+  echo "== Notarizing the app"
+  ditto -c -k --keepParent "$APP" "$BUILD/app.zip"
+  notarize "$BUILD/app.zip" app
+  xcrun stapler staple "$APP" >/dev/null
+  xcrun stapler validate "$APP"
+  spctl --assess --type exec --verbose=2 "$APP"
+fi
 
 echo "== Disk image"
 STAGE="$BUILD/dmg"
@@ -64,14 +120,14 @@ hdiutil create -volname "${APP_NAME}" -srcfolder "$STAGE" -ov -fs HFS+ -format U
 codesign --sign "Developer ID Application" --timestamp "$DMG"
 codesign --verify --verbose=1 "$DMG"
 
-if xcrun notarytool history --keychain-profile "$PROFILE" >/dev/null 2>&1; then
-  echo "== Notarizing with profile $PROFILE"
-  xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait
-  xcrun stapler staple "$DMG"
+if [ ${#NOTARY[@]} -gt 0 ]; then
+  echo "== Notarizing the disk image"
+  notarize "$DMG" dmg
+  xcrun stapler staple "$DMG" >/dev/null
   xcrun stapler validate "$DMG"
-  spctl -a -t open --context context:primary-signature -vv "$DMG" || true
+  spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
 else
-  echo "== Not notarized: no notarytool profile named \"$PROFILE\" (see LAUNCH_BLOCKED.md)"
+  echo "== Not notarized: no App Store Connect key and issuer id found, or SKIP_NOTARIZE=1"
 fi
 
 (cd dist && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
