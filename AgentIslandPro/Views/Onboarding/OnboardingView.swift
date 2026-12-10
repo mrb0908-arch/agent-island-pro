@@ -6,10 +6,12 @@ struct OnboardingView: View {
     let model: AppModel
     var requestNotifications: (@escaping @MainActor (Bool) -> Void) -> Void
     var onFinish: () -> Void
+    var onRunDemo: () -> Void = {}
 
     @State private var step = 0
     @State private var notificationsAllowed: Bool?
-    @State private var openAtLogin = true
+    /// Off by default in the App Store version: Apple asks that login items be the person's own choice.
+    @State private var openAtLogin = !FolderAccess.isSandboxed
 
     var body: some View {
         VStack(spacing: 0) {
@@ -57,10 +59,12 @@ struct OnboardingView: View {
     // MARK: Steps
 
     private var welcome: some View {
-        VStack(spacing: 18) {
+        let needsAccess = model.folderAccess.needsHomeAccess
+        let agents = foundAgents
+        return VStack(spacing: needsAccess ? 14 : 18) {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
-                .frame(width: 84, height: 84)
+                .frame(width: needsAccess ? 64 : 84, height: needsAccess ? 64 : 84)
             Text("Welcome to Agent Island")
                 .font(.largeTitle.weight(.semibold))
             Text("See every AI coding agent on your Mac at a glance: who is working, who needs you, and what it costs. Everything stays on this Mac.")
@@ -68,12 +72,14 @@ struct OnboardingView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 460)
             VStack(alignment: .leading, spacing: 8) {
-                ForEach(foundAgents, id: \.agent) { found in
+                ForEach(agents, id: \.agent) { found in
                     HStack(spacing: 10) {
                         AgentGlyph(agent: found.agent, size: 24)
                         Text(found.agent.displayName).font(.headline)
                         Spacer()
-                        if found.exists {
+                        if needsAccess {
+                            Text("Needs access").font(.callout).foregroundStyle(.secondary)
+                        } else if found.exists {
                             Label(found.count == 0 && !model.progress.isComplete ? "Reading…" : "\(Format.grouped(found.count)) sessions", systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(SessionStatus.done.color)
                                 .font(.callout)
@@ -85,6 +91,20 @@ struct OnboardingView: View {
             }
             .frame(width: 380)
             .cardStyle()
+            if needsAccess {
+                HStack(spacing: 12) {
+                    Text("macOS asks you once before an App Store app reads your folders.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Allow Access…") { model.askForHomeFolderAccess() }
+                        .accessibilityIdentifier("onboarding-allow-access")
+                }
+                .frame(width: 420)
+            } else if !agents.contains(where: { $0.exists }) {
+                Button("No agents on this Mac yet? Try a Demo Session", action: onRunDemo)
+                    .buttonStyle(.link)
+            }
         }
     }
 

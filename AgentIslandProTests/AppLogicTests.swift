@@ -320,3 +320,58 @@ final class DemoDataTests: XCTestCase {
         XCTAssertTrue(history.allSatisfy { ($0.finishedAt ?? now) < Calendar.current.startOfDay(for: now) })
     }
 }
+
+@MainActor
+final class FolderAccessTests: XCTestCase {
+    func testPathsInsideAnAllowedFolder() {
+        let allowed = ["/Users/demo"]
+        XCTAssertTrue(FolderAccess.path("/Users/demo", isInside: allowed))
+        XCTAssertTrue(FolderAccess.path("/Users/demo/.claude/projects", isInside: allowed))
+        XCTAssertTrue(FolderAccess.path("/Users/demo/", isInside: allowed))
+        XCTAssertFalse(FolderAccess.path("/Users/demonstration/.claude", isInside: allowed))
+        XCTAssertFalse(FolderAccess.path("/Users", isInside: allowed))
+        XCTAssertFalse(FolderAccess.path("/Users/demo/.codex", isInside: []))
+        XCTAssertTrue(FolderAccess.path("/Volumes/Work/logs", isInside: ["/"]))
+    }
+
+    func testTheHomeFolderComesBackFromTheContainerPath() {
+        let container = "/Users/demo/Library/Containers/com.shoveltowntech.AgentIslandPro/Data"
+        let mapped = FolderAccess.realPath(of: URL(fileURLWithPath: container), containerHome: container, realHome: "/Users/demo")
+        XCTAssertEqual(mapped.path, "/Users/demo")
+        let other = URL(fileURLWithPath: "/Users/demo/.claude")
+        XCTAssertEqual(FolderAccess.realPath(of: other, containerHome: container, realHome: "/Users/demo"), other)
+        // Outside the sandbox nothing changes.
+        XCTAssertEqual(FolderAccess.realPath(of: URL(fileURLWithPath: "/Users/demo"), containerHome: "/Users/demo", realHome: "/Users/demo").path, "/Users/demo")
+    }
+
+    func testTheDirectDownloadVersionNeedsNoAccess() {
+        let access = FolderAccess.unrestricted()
+        XCTAssertFalse(access.isSandboxed)
+        XCTAssertFalse(access.needsHomeAccess)
+        XCTAssertTrue(access.allows("/anywhere/at/all"))
+        XCTAssertTrue(access.remember(URL(fileURLWithPath: "/tmp")))
+        XCTAssertTrue(access.allowedPaths.isEmpty, "nothing is stored outside the sandbox")
+    }
+
+    func testTheSandboxedVersionAsksForTheHomeFolder() {
+        let suite = "com.shoveltowntech.AgentIslandPro.folderaccess-tests"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let access = FolderAccess(defaults: defaults, isSandboxed: true)
+        access.restore()
+        XCTAssertTrue(access.needsHomeAccess)
+        XCTAssertFalse(access.allows(UserHome.path + "/.claude/projects"))
+        defaults.removePersistentDomain(forName: suite)
+    }
+}
+
+final class DemoStepTitleTests: XCTestCase {
+    @MainActor
+    func testEveryGoldenPathStepHasAPlainTitle() {
+        let steps = ["launch", "session-appears", "status-working", "status-waiting", "waiting-notification",
+                     "status-done", "finished-notification", "summary-written", "only-two-notifications"]
+        for step in steps {
+            XCTAssertNotEqual(TestModeRunner.title(forStep: step), step, step)
+        }
+    }
+}

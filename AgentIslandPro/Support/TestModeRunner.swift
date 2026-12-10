@@ -28,6 +28,10 @@ final class TestModeRunner {
         var startedAt: Date
         var finishedAt: Date
         var note: String
+        /// Whether this run was inside the App Sandbox (the Mac App Store version).
+        var sandboxed: Bool
+        /// Real agent processes the scanner could see during the run (nil if the process list was unreadable).
+        var agentProcessesVisible: Int?
     }
 
     /// Thread-safe flag read by the fake process list on the monitor's queue.
@@ -42,6 +46,8 @@ final class TestModeRunner {
 
     static let waitingThreshold: TimeInterval = 3
 
+    /// True for the demo session people start from the app (not an automated test run).
+    let isDemo: Bool
     let folder: URL
     let script: GoldenPathScript
     let recorder = RecordingNotificationSink()
@@ -51,8 +57,10 @@ final class TestModeRunner {
     private(set) var current = "Starting"
     private(set) var result: Bool?
     private(set) var reportURL: URL
+    private(set) var isCancelled = false
 
-    init(reportURL: URL?) {
+    init(reportURL: URL?, isDemo: Bool = false) {
+        self.isDemo = isDemo
         folder = FileManager.default.temporaryDirectory
             .appendingPathComponent("AgentIslandProTestMode-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -80,7 +88,34 @@ final class TestModeRunner {
         }
         configuration.summaryFolder = folder.appendingPathComponent("Summaries", isDirectory: true)
         configuration.tickInterval = 0.25
+        configuration.isDemo = isDemo
         return configuration
+    }
+
+    /// Stops a run early (the demo window was closed).
+    func cancel() {
+        isCancelled = true
+    }
+
+    /// Deletes the temporary folder with the made-up logs.
+    func removeFiles() {
+        try? FileManager.default.removeItem(at: folder)
+    }
+
+    /// Readable names for the demo window.
+    static func title(forStep name: String) -> String {
+        switch name {
+        case "launch": return "The app started"
+        case "session-appears": return "A session appeared in the island"
+        case "status-working": return "It shows as working"
+        case "status-waiting": return "It finished its turn and waits for you"
+        case "waiting-notification": return "The “waiting for you” alert went out"
+        case "status-done": return "The agent quit, so the session is done"
+        case "finished-notification": return "The “finished” alert went out"
+        case "summary-written": return "A Markdown summary was saved"
+        case "only-two-notifications": return "No other alerts were sent"
+        default: return name
+        }
     }
 
     static func testSettings() -> AppSettings {
@@ -109,11 +144,17 @@ final class TestModeRunner {
         func wait(_ name: String, timeout: TimeInterval, _ condition: () -> Bool) async -> Bool {
             current = name
             let deadline = Date().addingTimeInterval(timeout)
-            while Date() < deadline {
+            while Date() < deadline, !isCancelled {
                 if condition() { return true }
                 try? await Task.sleep(for: .milliseconds(100))
             }
-            return condition()
+            return !isCancelled && condition()
+        }
+
+        /// The demo holds each state for a moment so it can be watched in the island.
+        func pause(_ seconds: Double) async {
+            guard isDemo, !isCancelled else { return }
+            try? await Task.sleep(for: .milliseconds(Int(seconds * 1000)))
         }
 
         let id = script.recordID
@@ -131,6 +172,7 @@ final class TestModeRunner {
             record("status-working", working, "Status: \(model.session(id: id)?.status.label ?? "none") (\(model.session(id: id)?.statusDetail ?? "-"))")
         }
         if passed {
+            await pause(4)
             try? script.writeTurnEnd()
             let waiting = await wait("Waiting for the status to change", timeout: 10) { model.session(id: id)?.status == .waiting }
             record("status-waiting", waiting, "Status: \(model.session(id: id)?.status.label ?? "none")")
@@ -142,6 +184,7 @@ final class TestModeRunner {
             record("waiting-notification", reminded, reminded ? "“\(recorder.delivered.first { $0.kind == .waitingForInput }?.title ?? "")”" : "No waiting notification")
         }
         if passed {
+            await pause(3)
             processSwitch.isAlive = false
             let done = await wait("Waiting for the agent to exit", timeout: 10) { model.session(id: id)?.status == .done }
             record("status-done", done, "Status: \(model.session(id: id)?.status.label ?? "none")")
@@ -166,8 +209,13 @@ final class TestModeRunner {
             record("only-two-notifications", count == 2, "\(count) notifications in total")
         }
 
+        guard !isCancelled else { return }
         result = passed
-        current = passed ? "Golden path passed" : "Golden path failed"
+        if isDemo {
+            current = passed ? "Demo finished" : "The demo stopped early"
+        } else {
+            current = passed ? "Golden path passed" : "Golden path failed"
+        }
         let report = Report(
             passed: passed,
             steps: steps,
@@ -175,9 +223,11 @@ final class TestModeRunner {
             summaryPath: summaryPath,
             startedAt: start,
             finishedAt: Date(),
-            note: "Test mode: logs in a temporary folder, a simulated agent process, a \(Int(Self.waitingThreshold))-second waiting threshold instead of 3 minutes, and notifications recorded instead of shown."
+            note: "Test mode: logs in a temporary folder, a simulated agent process, a \(Int(Self.waitingThreshold))-second waiting threshold instead of 3 minutes, and notifications recorded instead of shown.",
+            sandboxed: FolderAccess.isSandboxed,
+            agentProcessesVisible: ProcessScanner.scan()?.count
         )
-        write(report)
+        if !isDemo { write(report) }
         if exitWhenDone {
             model.stop()
             try? await Task.sleep(for: .milliseconds(300))
@@ -198,11 +248,34 @@ final class TestModeRunner {
     }
 }
 
+/// Records notifications for the demo's checklist and also shows them for real.
+final class ForwardingNotificationSink: NotificationSink {
+    private let recorder: RecordingNotificationSink
+    private let forward: NotificationSink
+
+    init(recorder: RecordingNotificationSink, forward: NotificationSink) {
+        self.recorder = recorder
+        self.forward = forward
+    }
+
+    func deliver(_ intent: NotificationIntent) {
+        recorder.deliver(intent)
+        forward.deliver(intent)
+    }
+}
+
 /// A small window that shows test mode's progress (observed by the UI test).
+/// The demo session uses it too, with plainer words and a Done button.
 struct TestModeView: View {
     let runner: TestModeRunner
+    var onDone: (() -> Void)?
+
+    static func size(isDemo: Bool) -> CGSize {
+        isDemo ? CGSize(width: 460, height: 560) : CGSize(width: 460, height: 420)
+    }
 
     var body: some View {
+        let size = Self.size(isDemo: runner.isDemo)
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: runner.result == nil ? "hourglass" : (runner.result == true ? "checkmark.seal.fill" : "xmark.seal.fill"))
@@ -212,17 +285,24 @@ struct TestModeView: View {
                     .font(.title3.weight(.semibold))
                     .accessibilityIdentifier("golden-path-result")
             }
-            Text("Test mode uses a temporary folder and a simulated agent. Nothing on your Mac is touched.")
+            Text(runner.isDemo
+                 ? "A made-up agent session plays in a temporary folder. Watch the island at the top of your screen: the session appears, works, waits for you, then finishes. If notifications are allowed, its two alerts show up for real. Nothing on your Mac is touched."
+                 : "Test mode uses a temporary folder and a simulated agent. Nothing on your Mac is touched.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Divider()
             ForEach(runner.steps) { step in
                 HStack(alignment: .top) {
                     Image(systemName: step.passed ? "checkmark.circle.fill" : "xmark.circle.fill")
                         .foregroundStyle(step.passed ? SessionStatus.done.color : SessionStatus.errored.color)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(step.name).font(.system(.callout, design: .monospaced))
-                        Text(step.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        if runner.isDemo {
+                            Text(TestModeRunner.title(forStep: step.name)).font(.callout)
+                        } else {
+                            Text(step.name).font(.system(.callout, design: .monospaced))
+                        }
+                        Text(step.detail).font(.caption).foregroundStyle(.secondary).lineLimit(runner.isDemo ? 1 : 2)
                     }
                     Spacer()
                     Text(String(format: "%.1fs", step.seconds)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
@@ -231,8 +311,16 @@ struct TestModeView: View {
                 .accessibilityIdentifier("test-step-\(step.name)")
             }
             Spacer(minLength: 0)
+            if let onDone {
+                HStack {
+                    Spacer()
+                    Button(runner.result == nil ? "Stop Demo" : "Done", action: onDone)
+                        .keyboardShortcut(.defaultAction)
+                        .accessibilityIdentifier("demo-done")
+                }
+            }
         }
         .padding(20)
-        .frame(width: 460, height: 420, alignment: .topLeading)
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
 }

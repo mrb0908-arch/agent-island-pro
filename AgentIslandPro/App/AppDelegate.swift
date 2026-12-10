@@ -14,6 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let notifications = NotificationService()
     private let mainState = MainWindowState()
     private var testRunner: TestModeRunner?
+    /// The demo session, while it runs. It has its own model, island and menu bar icon.
+    private var demo: (runner: TestModeRunner, model: AppModel)?
+    /// The model the island and windows show: the demo's while it runs.
+    private var activeModel: AppModel? { demo?.model ?? model }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         switch options.mode {
@@ -57,11 +61,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.mainMenu = MainMenu.build(target: self)
         let settings = AppSettings()
         notifications.activate()
-        let model = AppModel(settings: settings, configuration: AppModel.Configuration(paths: .standard), notifier: notifications)
+        // App Store version: re-open the folders the person allowed before reading them.
+        let folderAccess = FolderAccess()
+        folderAccess.restore()
+        let model = AppModel(settings: settings, configuration: AppModel.Configuration(paths: .standard), notifier: notifications, folderAccess: folderAccess)
         self.model = model
         notifications.onOpenSession = { [weak self] id in self?.openSession(id) }
         notifications.onMute = { [weak self] in self?.model?.muteForOneHour() }
         model.onAccessibilityGuideNeeded = { [weak self] in self?.showAccessibilityGuide() }
+        windows.onClose = { [weak self] kind in
+            if kind == .demo { self?.endDemo() }
+        }
         setUpInterface(model: model)
         model.start()
 
@@ -105,15 +115,72 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.onOpenSettings = { [weak self] in self?.openSettings() }
         statusItem.onToggleIsland = { [weak self] in self?.island?.toggleVisibility() }
         statusItem.isIslandVisible = { [weak self] in self?.island?.isVisible ?? false }
+        statusItem.onRunDemo = { [weak self] in self?.runDemo() }
         self.statusItem = statusItem
 
         hotKey.onPress = { [weak self] in self?.island?.toggleVisibility() }
     }
 
+    private func tearDownInterface() {
+        island?.tearDown()
+        island = nil
+        statusItem?.tearDown()
+        statusItem = nil
+    }
+
+    // MARK: - Demo session
+
+    /// Plays a made-up agent session in a temporary folder so anyone can see
+    /// the island work without an agent installed. Real sessions keep being
+    /// read in the background and come back when the demo ends.
+    @objc func runDemo() {
+        guard options.mode == .normal, model != nil else { return }
+        if let demo {
+            showDemoWindow(demo.runner)
+            return
+        }
+        windows.close(.main)
+        let runner = TestModeRunner(reportURL: nil, isDemo: true)
+        let demoModel = AppModel(
+            settings: TestModeRunner.testSettings(),
+            configuration: runner.configuration(),
+            notifier: ForwardingNotificationSink(recorder: runner.recorder, forward: notifications)
+        )
+        demo = (runner, demoModel)
+        tearDownInterface()
+        setUpInterface(model: demoModel)
+        island?.show()
+        island?.expandPinned()
+        showDemoWindow(runner)
+        demoModel.start()
+        Task { @MainActor in
+            await runner.run(model: demoModel, exitWhenDone: false)
+        }
+    }
+
+    private func showDemoWindow(_ runner: TestModeRunner) {
+        windows.show(.demo, title: "Agent Island Demo", size: TestModeView.size(isDemo: true), resizable: false) {
+            TestModeView(runner: runner, onDone: { [weak self] in self?.endDemo() })
+        }
+    }
+
+    /// Ends the demo and brings back the island for real sessions.
+    func endDemo() {
+        guard let demo else { return }
+        self.demo = nil
+        demo.runner.cancel()
+        demo.model.stop()
+        demo.runner.removeFiles()
+        windows.close(.demo)
+        windows.close(.main)
+        tearDownInterface()
+        if let model { setUpInterface(model: model) }
+    }
+
     // MARK: - Windows
 
     @objc func openMainWindow() {
-        guard let model else { return }
+        guard let model = activeModel else { return }
         let state = mainState
         windows.show(.main, title: "Agent Island Pro", size: CGSize(width: 1180, height: 740)) {
             MainView(model: model, state: state)
@@ -138,7 +205,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     self?.windows.close(.onboarding)
                     self?.island?.expand()
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { self?.island?.collapse() }
-                }
+                },
+                onRunDemo: { [weak self] in self?.runDemo() }
             )
         }
     }
@@ -158,7 +226,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openSession(_ id: String) {
-        guard let model, let session = model.session(id: id) else {
+        guard let model = activeModel, let session = model.session(id: id) else {
             openMainWindow()
             return
         }
@@ -184,7 +252,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             requestNotifications: { [weak self] completion in self?.notifications.requestAuthorization(completion: completion) },
             notificationStatus: { [weak self] completion in self?.notifications.authorizationStatus(completion: completion) },
-            showOnboarding: { [weak self] in self?.showOnboarding() }
+            showOnboarding: { [weak self] in self?.showOnboarding() },
+            runDemo: { [weak self] in self?.runDemo() }
         )
     }
 }

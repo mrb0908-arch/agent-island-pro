@@ -38,15 +38,11 @@ public struct AgentProcess: Hashable, Sendable, Identifiable {
 public enum ProcessScanner {
     /// Returns nil if the process table could not be read at all.
     public static func scan() -> [AgentProcess]? {
-        let count = proc_listallpids(nil, 0)
-        guard count > 0 else { return nil }
-        var pids = [pid_t](repeating: 0, count: Int(count) + 64)
-        let filled = pids.withUnsafeMutableBytes { proc_listallpids($0.baseAddress, Int32($0.count)) }
-        guard filled > 0 else { return nil }
+        guard let pids = allProcessIDs() else { return nil }
 
         var result: [AgentProcess] = []
         let myPID = getpid()
-        for pid in pids.prefix(Int(filled)) where pid > 0 && pid != myPID {
+        for pid in pids where pid > 0 && pid != myPID {
             guard let path = executablePath(of: pid) else { continue }
             let name = (path as NSString).lastPathComponent
             // Native installs run a file named after its version
@@ -78,6 +74,35 @@ public enum ProcessScanner {
             ))
         }
         return result
+    }
+
+    /// Every process id, or nil if neither process list can be read.
+    ///
+    /// The App Sandbox blocks `proc_listallpids` but allows the sysctl process
+    /// table, and the per-process calls below work in both.
+    public static func allProcessIDs() -> [pid_t]? {
+        let count = proc_listallpids(nil, 0)
+        if count > 0 {
+            var pids = [pid_t](repeating: 0, count: Int(count) + 64)
+            let filled = pids.withUnsafeMutableBytes { proc_listallpids($0.baseAddress, Int32($0.count)) }
+            if filled > 0 { return Array(pids.prefix(Int(filled))) }
+        }
+        return processTableIDs()
+    }
+
+    /// Process ids from the `KERN_PROC_ALL` sysctl table.
+    public static func processTableIDs() -> [pid_t]? {
+        var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_ALL, 0]
+        var size = 0
+        guard sysctl(&mib, 4, nil, &size, nil, 0) == 0, size > 0 else { return nil }
+        let stride = MemoryLayout<kinfo_proc>.stride
+        // Room for processes started between the two calls.
+        var table = [kinfo_proc](repeating: kinfo_proc(), count: size / stride + 32)
+        var bytes = table.count * stride
+        let status = table.withUnsafeMutableBytes { sysctl(&mib, 4, $0.baseAddress, &bytes, nil, 0) }
+        guard status == 0 else { return nil }
+        let ids = table.prefix(bytes / stride).map(\.kp_proc.p_pid)
+        return ids.isEmpty ? nil : ids
     }
 
     static func agentKind(forExecutable name: String) -> AgentKind? {

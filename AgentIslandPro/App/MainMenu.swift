@@ -55,6 +55,7 @@ enum MainMenu {
         let helpItem = NSMenuItem()
         let helpMenu = NSMenu(title: "Help")
         helpMenu.addItem(item("Welcome Screen", #selector(AppDelegate.showOnboarding), "", target))
+        helpMenu.addItem(item("Try a Demo Session", #selector(AppDelegate.runDemo), "", target))
         helpItem.submenu = helpMenu
         main.addItem(helpItem)
         NSApp.helpMenu = helpMenu

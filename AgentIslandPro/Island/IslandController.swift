@@ -118,6 +118,16 @@ final class IslandController {
         panel.orderOut(nil)
     }
 
+    /// Removes the island for good (the demo session swaps in its own).
+    func tearDown() {
+        hoverWork?.cancel()
+        shrinkWork?.cancel()
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+        observers.removeAll()
+        panel.orderOut(nil)
+        panel.contentView = nil
+    }
+
     func toggleVisibility() {
         if panel.isVisible {
             hide()
@@ -193,7 +203,7 @@ final class IslandController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
             self?.state.jumpMessage = nil
         }
-        if outcome.result != .nothingFound {
+        if outcome.result != .nothingFound, outcome.result != .demo {
             state.isPinned = false
             collapse()
         }

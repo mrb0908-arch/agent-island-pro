@@ -6,10 +6,12 @@ import SwiftUI
 @MainActor
 final class WindowManager: NSObject, NSWindowDelegate {
     enum Kind: String {
-        case main, settings, onboarding, accessibility, testMode
+        case main, settings, onboarding, accessibility, testMode, demo
     }
 
     private var windows: [Kind: NSWindow] = [:]
+    /// Called when one of the windows closes.
+    var onClose: ((Kind) -> Void)?
     var keepsDockIcon = false
     /// When false, windows appear without taking focus from the app you are
     /// using (automated test runs).
@@ -64,6 +66,7 @@ final class WindowManager: NSObject, NSWindowDelegate {
         guard let window = notification.object as? NSWindow else { return }
         if let entry = windows.first(where: { $0.value === window }) {
             windows[entry.key] = nil
+            onClose?(entry.key)
         }
         // Back to a menu bar app when the last window closes.
         DispatchQueue.main.async { [weak self] in

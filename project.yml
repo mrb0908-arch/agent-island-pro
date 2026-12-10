@@ -51,6 +51,7 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         LSUIElement: true
         NSHumanReadableCopyright: "© 2026 Shovel Town Tech. All rights reserved."
+        ITSAppUsesNonExemptEncryption: false
         NSAppleEventsUsageDescription: "Agent Island Pro uses Apple Events to bring the Terminal or iTerm tab that runs a session to the front when you click that session."
         NSPrincipalClass: NSApplication
         NSSupportsAutomaticTermination: false

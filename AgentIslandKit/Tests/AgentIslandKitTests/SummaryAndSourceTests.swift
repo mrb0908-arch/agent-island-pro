@@ -126,4 +126,25 @@ final class LogSourceTests: XCTestCase {
         XCTAssertFalse(ProcessScanner.arguments(of: me).isEmpty)
         XCTAssertNotNil(ProcessScanner.scan(), "listing processes works")
     }
+
+    func testProcessTableFallbackListsProcesses() throws {
+        // The sysctl table is what the App Store (sandboxed) version uses.
+        let table = try XCTUnwrap(ProcessScanner.processTableIDs())
+        XCTAssertTrue(table.contains(getpid()))
+        XCTAssertTrue(table.contains(getppid()))
+        let all = try XCTUnwrap(ProcessScanner.allProcessIDs())
+        XCTAssertTrue(all.contains(getpid()))
+    }
+
+    func testUserHomeExpandsAndAbbreviates() {
+        let home = "/Users/demo"
+        XCTAssertEqual(UserHome.expandingTilde("~/.claude/projects", home: home), "/Users/demo/.claude/projects")
+        XCTAssertEqual(UserHome.expandingTilde("~", home: home), "/Users/demo")
+        XCTAssertEqual(UserHome.expandingTilde("/opt/logs", home: home), "/opt/logs")
+        XCTAssertEqual(UserHome.abbreviating("/Users/demo/Projects/app", home: home), "~/Projects/app")
+        XCTAssertEqual(UserHome.abbreviating("/Users/demo", home: home), "~")
+        XCTAssertEqual(UserHome.abbreviating("/Users/demonstration/app", home: home), "/Users/demonstration/app")
+        // Outside the sandbox the real home folder and NSHomeDirectory() agree.
+        XCTAssertEqual(UserHome.path, NSHomeDirectory())
+    }
 }

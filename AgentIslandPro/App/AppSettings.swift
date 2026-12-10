@@ -43,7 +43,7 @@ final class AppSettings {
     /// Which app (bundle id) hosted each session the last time it ran, for jumping back later.
     var rememberedHostApps: [String: String] { didSet { defaults.set(rememberedHostApps, forKey: Key.hosts) } }
 
-    init(defaults: UserDefaults = .standard, home: String = NSHomeDirectory()) {
+    init(defaults: UserDefaults = .standard, home: String = UserHome.path) {
         self.defaults = defaults
         func bool(_ key: String, _ fallback: Bool) -> Bool {
             defaults.object(forKey: key) == nil ? fallback : defaults.bool(forKey: key)

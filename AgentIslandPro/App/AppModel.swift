@@ -38,10 +38,14 @@ final class AppModel {
         var adjustRules: ((NotificationRules) -> NotificationRules)?
         var summaryFolder: URL?
         var tickInterval: TimeInterval = 1
+        /// The demo session: a click on it explains instead of jumping.
+        var isDemo = false
     }
 
     let settings: AppSettings
     let configuration: Configuration
+    /// Which folders the App Store (sandboxed) version may read.
+    let folderAccess: FolderAccess
     private(set) var sessions: [SessionSnapshot] = []
     private(set) var progress = IndexingProgress()
     private(set) var processes: [AgentProcess] = []
@@ -60,10 +64,11 @@ final class AppModel {
     @ObservationIgnored private var hostCache: [Int32: String] = [:]
     @ObservationIgnored private var started = false
 
-    init(settings: AppSettings, configuration: Configuration, notifier: NotificationSink) {
+    init(settings: AppSettings, configuration: Configuration, notifier: NotificationSink, folderAccess: FolderAccess? = nil) {
         self.settings = settings
         self.configuration = configuration
         self.notifier = notifier
+        self.folderAccess = folderAccess ?? .unrestricted()
 
         var table: PricingTable
         do {
@@ -290,6 +295,20 @@ final class AppModel {
         monitor.updateRoots(settings.roots)
     }
 
+    /// Adds a folder picked in an open panel, keeping access to it in the App Store version.
+    func addRoot(url: URL) {
+        folderAccess.remember(url)
+        addRoot(path: url.standardizedFileURL.path)
+    }
+
+    /// App Store version: asks to read the home folder, then reads the agents' logs right away.
+    @discardableResult
+    func askForHomeFolderAccess() -> Bool {
+        guard folderAccess.askForHomeFolder() else { return false }
+        monitor.updateRoots(roots)
+        return true
+    }
+
     func removeRoot(_ root: WatchedRoot) {
         guard configuration.roots == nil, !root.isBuiltIn else { return }
         settings.roots.removeAll { $0.path == root.path }
@@ -324,6 +343,9 @@ final class AppModel {
 
     @discardableResult
     func jump(to session: SessionSnapshot) -> JumpService.Outcome {
+        if configuration.isDemo {
+            return JumpService.Outcome(result: .demo, neededAccessibility: false)
+        }
         let outcome = jumpService.jump(
             to: session,
             process: process(for: session),

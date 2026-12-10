@@ -66,6 +66,6 @@ public enum Format {
     /// Path with the home folder shown as "~".
     public static func abbreviatedPath(_ path: String?) -> String {
         guard let path, !path.isEmpty else { return "—" }
-        return (path as NSString).abbreviatingWithTildeInPath
+        return UserHome.abbreviating(path)
     }
 }

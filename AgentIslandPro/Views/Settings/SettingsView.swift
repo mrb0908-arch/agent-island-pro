@@ -16,6 +16,7 @@ struct SettingsActions {
     var requestNotifications: (@escaping @MainActor (Bool) -> Void) -> Void
     var notificationStatus: (@escaping @MainActor (UNAuthorizationStatus) -> Void) -> Void
     var showOnboarding: () -> Void
+    var runDemo: () -> Void = {}
 }
 
 struct SettingsView: View {
@@ -37,7 +38,7 @@ struct SettingsView: View {
             PricingSettingsView(model: model)
                 .tabItem { Label("Pricing", systemImage: "dollarsign.circle") }
                 .tag(SettingsTab.pricing)
-            PermissionsSettingsView(actions: actions)
+            PermissionsSettingsView(model: model, actions: actions)
                 .tabItem { Label("Permissions", systemImage: "lock.shield") }
                 .tag(SettingsTab.permissions)
             AboutView()
@@ -90,7 +91,10 @@ struct GeneralSettingsView: View {
                 if let loginProblem {
                     Text(loginProblem).font(.caption).foregroundStyle(.secondary)
                 }
-                Button("Show Welcome Screen Again") { actions.showOnboarding() }
+                HStack {
+                    Button("Show Welcome Screen Again") { actions.showOnboarding() }
+                    Button("Try a Demo Session") { actions.runDemo() }
+                }
             }
             Section("Session summaries") {
                 Toggle("Write a Markdown summary when a session finishes", isOn: $settings.writeSummaries)
@@ -122,6 +126,7 @@ struct GeneralSettingsView: View {
         panel.prompt = "Use Folder"
         panel.directoryURL = model.settings.summaryFolder
         if panel.runModal() == .OK, let url = panel.url {
+            model.folderAccess.remember(url)
             model.settings.summaryFolderPath = url.path
         }
     }
@@ -217,6 +222,22 @@ struct FoldersSettingsView: View {
 
     var body: some View {
         Form {
+            if model.folderAccess.isSandboxed {
+                Section("Access") {
+                    if model.folderAccess.needsHomeAccess {
+                        HStack {
+                            Label("Agent Island can’t read your home folder yet", systemImage: "lock")
+                            Spacer()
+                            Button("Allow Access…") { model.askForHomeFolderAccess() }
+                        }
+                        Text("The App Store version reads only folders you allow. Allow your home folder so it can find the .claude, .codex and .gemini folders.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        Label("Agent Island can read your home folder", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(SessionStatus.done.color)
+                    }
+                }
+            }
             Section {
                 Text("Agent Island reads session logs from these folders. It only reads; nothing is changed or uploaded.")
                     .foregroundStyle(.secondary)
@@ -261,6 +282,7 @@ struct FoldersSettingsView: View {
 
     private func caption(for root: WatchedRoot) -> String {
         let agent = root.agent?.displayName ?? "Detected from file names"
+        guard model.folderAccess.allows(root.expandedPath) else { return "\(agent) · needs access" }
         guard root.exists else { return "\(agent) · not on this Mac" }
         let count = model.sessionCount(in: root)
         return "\(agent) · \(Format.grouped(count)) session\(count == 1 ? "" : "s")"
@@ -273,7 +295,7 @@ struct FoldersSettingsView: View {
         panel.showsHiddenFiles = true
         panel.prompt = "Watch Folder"
         if panel.runModal() == .OK, let url = panel.url {
-            model.addRoot(path: url.path)
+            model.addRoot(url: url)
         }
     }
 }
@@ -281,6 +303,7 @@ struct FoldersSettingsView: View {
 // MARK: - Permissions
 
 struct PermissionsSettingsView: View {
+    let model: AppModel
     let actions: SettingsActions
     @State private var notifications: UNAuthorizationStatus = .notDetermined
 
@@ -302,11 +325,23 @@ struct PermissionsSettingsView: View {
                         action: { JumpService.openAccessibilitySettings() }
                     )
                 }
-                Section("Automation") {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Terminal and iTerm tabs").font(.headline)
-                        Text("The first time you jump to a session in Terminal or iTerm, macOS asks whether Agent Island may control that app. Allow it to switch to the exact tab.")
-                            .font(.callout).foregroundStyle(.secondary)
+                if model.folderAccess.isSandboxed {
+                    Section("Folders") {
+                        permissionRow(
+                            granted: !model.folderAccess.needsHomeAccess,
+                            title: "Read your agents’ logs",
+                            detail: "The App Store version reads only folders you allow. Allow your home folder so it finds the .claude, .codex and .gemini folders. It only reads.",
+                            button: "Allow Access…",
+                            action: { model.askForHomeFolderAccess() }
+                        )
+                    }
+                } else {
+                    Section("Automation") {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Terminal and iTerm tabs").font(.headline)
+                            Text("The first time you jump to a session in Terminal or iTerm, macOS asks whether Agent Island may control that app. Allow it to switch to the exact tab.")
+                                .font(.callout).foregroundStyle(.secondary)
+                        }
                     }
                 }
                 Section("Notifications") {
@@ -324,10 +359,12 @@ struct PermissionsSettingsView: View {
                         }
                     )
                 }
-                Section("Documents folder") {
+                Section(model.folderAccess.isSandboxed ? "Summaries" : "Documents folder") {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Session summaries").font(.headline)
-                        Text("Summaries are saved in Documents › AgentIsland › Summaries. macOS asks once before the first one is saved.")
+                        Text(model.folderAccess.isSandboxed
+                             ? "Summaries are saved in Agent Island’s own folder. Settings › General shows it, and you can choose another folder there."
+                             : "Summaries are saved in Documents › AgentIsland › Summaries. macOS asks once before the first one is saved.")
                             .font(.callout).foregroundStyle(.secondary)
                     }
                 }

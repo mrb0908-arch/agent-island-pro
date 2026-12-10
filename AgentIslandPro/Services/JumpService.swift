@@ -23,6 +23,8 @@ final class JumpService {
             case activatedApp(String)
             case revealedFolder
             case nothingFound
+            /// The demo session has no real window.
+            case demo
         }
         var result: Result
         /// True when raising the exact window needed Accessibility permission that is missing.
@@ -35,6 +37,7 @@ final class JumpService {
             case .activatedApp(let app): return neededAccessibility ? "Opened \(app). Allow Accessibility to jump to the exact window." : "Opened \(app)"
             case .revealedFolder: return "No open window found, so the project folder is shown in Finder"
             case .nothingFound: return "Could not find where this session runs"
+            case .demo: return "With a real agent, this brings its window forward"
             }
         }
     }
@@ -155,6 +158,9 @@ final class JumpService {
     // MARK: - Terminal and iTerm tabs
 
     private func selectTab(tty: String, inApp bundleID: String) -> Bool {
+        // The App Store version may not send Apple Events to other apps; it
+        // raises the window through Accessibility instead.
+        guard !FolderAccess.isSandboxed else { return false }
         let escaped = tty.replacingOccurrences(of: "\"", with: "")
         let source: String
         switch bundleID {

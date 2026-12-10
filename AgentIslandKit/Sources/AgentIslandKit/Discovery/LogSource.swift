@@ -18,7 +18,7 @@ public struct WatchedRoot: Codable, Hashable, Identifiable, Sendable {
     }
 
     public var expandedPath: String {
-        (path as NSString).expandingTildeInPath
+        UserHome.expandingTilde(path)
     }
 
     public var exists: Bool {
@@ -27,7 +27,7 @@ public struct WatchedRoot: Codable, Hashable, Identifiable, Sendable {
     }
 
     /// The standard log folders of Claude Code, Codex and Gemini.
-    public static func defaults(home: String = NSHomeDirectory()) -> [WatchedRoot] {
+    public static func defaults(home: String = UserHome.path) -> [WatchedRoot] {
         [
             WatchedRoot(path: home + "/.claude/projects", agent: .claude, isBuiltIn: true),
             WatchedRoot(path: home + "/.config/claude/projects", agent: .claude, isBuiltIn: true),
