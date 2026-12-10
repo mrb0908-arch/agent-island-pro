@@ -1,32 +1,25 @@
 # Blocked
 
-## The golden-path UI test was built but not run
+Nothing is blocked.
 
-**What:** `AgentIslandProUITests/GoldenPathUITests.swift` launches the app in test mode and watches the golden path happen (session appears, status changes, the two notifications fire, the summary is written). It only observes; it never clicks.
+## The golden-path UI test (resolved December 9, 2026)
 
-**Why it did not run:** XCUITest needs macOS Automation Mode. On this Mac, `automationmodetool` reports:
+**What it is:** `AgentIslandProUITests/GoldenPathUITests.swift` launches the app in test mode and watches the golden path happen: a session appears, its status changes, the two notifications fire and the summary is written. It only watches. It never clicks or types. The app shows on screen for about a minute while it runs.
 
-```
-Automation Mode is disabled.
-This device requires user authentication to enable Automation Mode.
-```
+**Why it waited:** XCUITest needs macOS Automation Mode. On this Mac, turning that on needed an administrator password, and the launch run would not put a password prompt on Mike's screen.
 
-Enabling it asks for an administrator password in a dialog on the screen. Doing that unattended would have meant putting a password prompt on Mike's screen, so it was not attempted.
+**How it was resolved:**
 
-**What still proves the golden path:** the same scripted run passes in two other places, every time:
+1. Later that night Mike typed his password once into a private prompt. It was used for one command and not saved anywhere.
+2. That command lets Automation Mode turn on without a password: `sudo automationmodetool enable-automationmode-without-authentication`.
+3. The UI test then ran and passed. Before it, the same golden path passed as the hosted test `GoldenPathTests.testGoldenPathPassesInTestMode` and on the exported Release app.
 
-- the hosted unit test `GoldenPathTests.testGoldenPathPassesInTestMode` (part of the 22 app tests, all passing), and
-- the exported, signed Release app, run by `scripts/release.sh` (`--test-mode --exit-when-done`): all 9 steps passed, exactly 2 notifications.
-
-**To run the UI test (one time, about a minute):**
+**To run it again** (no password needed now):
 
 ```sh
-# Allows UI tests without a password prompt each time (asks for your password once, in Terminal)
-sudo automationmodetool enable-automationmode-without-authentication
-
 cd ~/coder-projects/agent-island-pro
 xcodebuild -project AgentIslandPro.xcodeproj -scheme AgentIslandPro \
   -destination 'platform=macOS,arch=arm64' test -only-testing:AgentIslandProUITests
 ```
 
-To turn the setting back off afterwards: `sudo automationmodetool disable-automationmode-without-authentication`.
+**The setting stays on.** UI tests on this Mac can now start Automation Mode without asking. To turn that off, run `sudo automationmodetool disable-automationmode-without-authentication`. It asks for the password once.

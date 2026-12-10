@@ -36,4 +36,4 @@ The same checks pass on the app inside the mounted DMG and on a copy downloaded 
 
 ## Still blocked elsewhere
 
-Only the UI test is still blocked. Turning on Automation Mode needs an admin password (see `BLOCKED.md`). It does not affect the release.
+Nothing. The UI test ran and passed later that night (`BLOCKED.md`).
