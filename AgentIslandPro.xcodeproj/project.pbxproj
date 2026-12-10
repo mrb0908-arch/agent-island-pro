@@ -1,0 +1,794 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03AA5A3235A6734ACAD03892 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C333940D4AC27D6ADACA69C3 /* AppSettings.swift */; };
+		24584548B10ED3DC7CBF813C /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE804083907DCBDCB9CB29A4 /* NotificationService.swift */; };
+		2B9EDEF04BACA2AEB603BCB0 /* LaunchOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA52DA5A73915D99D168CAE8 /* LaunchOptions.swift */; };
+		2BCA806BDAE3B847A2AF5343 /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D68B8E71075CEB7D40F040DB /* SessionDetailView.swift */; };
+		2D50EDE458006074D39E0462 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630F9BBAE59C2013431BF153 /* OverviewView.swift */; };
+		32BB3F67D20DB677BA257AB4 /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE731ADE29EDD3A407842E4 /* MainMenu.swift */; };
+		372592804A97C84E641B8B2C /* AppLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E3FA6F6BF60A0149C7D345 /* AppLogicTests.swift */; };
+		48C0FEBB823D00A77F8C8A86 /* GoldenPathUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED6355B38A3C425D7A31A75 /* GoldenPathUITests.swift */; };
+		4E47E7AD886787CC04A2010F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005AADBBCB5F49AB928282D8 /* AppDelegate.swift */; };
+		55C9930CB57D212BA9162B8B /* IslandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED385EAC1D2768D94F7AC76F /* IslandController.swift */; };
+		56308979D8696C039C070745 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5234CA3E45345FE9C215B691 /* Assets.xcassets */; };
+		6808D8276BAD34A6E1CB6225 /* CostsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC50A576BA2BC556F517B2E /* CostsView.swift */; };
+		702F9C9E430BC45F5850BDF1 /* TestModeRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFCD0DB3F32E5BD79F19F22 /* TestModeRunner.swift */; };
+		71FE1E56D4F70DCAE923B215 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEDC6140250E6AE139F44884 /* MarkdownView.swift */; };
+		7A029928A64BD2A3100118B9 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2157BB324C2BFA096A0E3CEB /* StatusItemController.swift */; };
+		809F40B2CE2921CE877ED40E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E5C9C1940376BEA1BB3629 /* AppModel.swift */; };
+		84A3039B1EBC59C5C90163D2 /* SessionComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2CF30F2AE98C5AA848D3854 /* SessionComponents.swift */; };
+		8ED5226B5FE41CCE22E090ED /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D0CC00E305DD3D426F9C49 /* OnboardingView.swift */; };
+		96214D75F3C3B8887E64D4CA /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409128DE1AC56A037601F57D /* HistoryView.swift */; };
+		9C988AC0E28BA03FD917EDC1 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E1ACA020405A774203218E /* Theme.swift */; };
+		9E829BCB8CC686296BC6CEAA /* GoldenPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 139AB414D3E73CCCF081FF94 /* GoldenPathTests.swift */; };
+		A47CF7728DA3BDB7AA4F24E9 /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA96CA8E7FDDD4188E172DA7 /* SystemServices.swift */; };
+		A53FD74285E800C5CA5C9006 /* JumpService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF969D1AE494D8FF03ECC82 /* JumpService.swift */; };
+		A7DA01C4C1F754A983C521D9 /* IslandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587286AEABF75082104F8A69 /* IslandView.swift */; };
+		B1933F1AE3C3CDE3D04C6E5D /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0460B15157208FC302B3F0AB /* DemoData.swift */; };
+		BAF265A0AF5263D5C8F2AE4C /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE80A5737F7B35FCE84DE1D /* MainView.swift */; };
+		BF32634498AFED453AB499D7 /* ScreenshotRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624BB489471A19543627E31C /* ScreenshotRenderer.swift */; };
+		D20C1E8F638AEEE452F5C2BB /* AgentIslandKit in Frameworks */ = {isa = PBXBuildFile; productRef = 403C5F2706CC57F59ECE6C3B /* AgentIslandKit */; };
+		D339CB99A41305D122E8333D /* AgentIslandKit in Frameworks */ = {isa = PBXBuildFile; productRef = 38A768EBBC9984613A30B1BE /* AgentIslandKit */; };
+		E464F98A11D7BF35BEF98B7C /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DDDEC1BAEACB9D36C78435 /* WindowManager.swift */; };
+		E865CD30D93E541447509244 /* IslandGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF036C32997B44A420DDEBC4 /* IslandGeometry.swift */; };
+		EC487D930C3E7FB0811AC36B /* PricingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D80C6436261EA88C2DE5DCAC /* PricingSettingsView.swift */; };
+		EF4EE42E5BBF324B2D7BDB14 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE7D5A25C1C59B574AD432A /* SettingsView.swift */; };
+		F9DC9D8AFCE6A8E41B5D083A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE529A00BA70530F014CA391 /* main.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		07B9A1096F72A7A7A17883C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 436B38B6C25D36B505E4462E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D8085E1F2BD41602D8EF7D2;
+			remoteInfo = AgentIslandPro;
+		};
+		44C6442364368C1A62404F2C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 436B38B6C25D36B505E4462E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D8085E1F2BD41602D8EF7D2;
+			remoteInfo = AgentIslandPro;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		005AADBBCB5F49AB928282D8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		0460B15157208FC302B3F0AB /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		07DDDEC1BAEACB9D36C78435 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
+		139AB414D3E73CCCF081FF94 /* GoldenPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldenPathTests.swift; sourceTree = "<group>"; };
+		18E1ACA020405A774203218E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2157BB324C2BFA096A0E3CEB /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		26E3FA6F6BF60A0149C7D345 /* AppLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogicTests.swift; sourceTree = "<group>"; };
+		290CC9E021EE03517CC1CC59 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		409128DE1AC56A037601F57D /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		5234CA3E45345FE9C215B691 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		587286AEABF75082104F8A69 /* IslandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandView.swift; sourceTree = "<group>"; };
+		624BB489471A19543627E31C /* ScreenshotRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotRenderer.swift; sourceTree = "<group>"; };
+		630F9BBAE59C2013431BF153 /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
+		6AE7D5A25C1C59B574AD432A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7703A6659FD1DAC9C16003DE /* AgentIslandKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AgentIslandKit; path = AgentIslandKit; sourceTree = SOURCE_ROOT; };
+		7ED6355B38A3C425D7A31A75 /* GoldenPathUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldenPathUITests.swift; sourceTree = "<group>"; };
+		8AC50A576BA2BC556F517B2E /* CostsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostsView.swift; sourceTree = "<group>"; };
+		8E6A5286FD7C428DAF3F6D52 /* AgentIslandProUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentIslandProUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		927A20CDF7135791576F0145 /* AgentIslandPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentIslandPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9BA574558651FC1C78A1B86A /* AgentIslandPro.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AgentIslandPro.entitlements; sourceTree = "<group>"; };
+		9DE80A5737F7B35FCE84DE1D /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		A2CF30F2AE98C5AA848D3854 /* SessionComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionComponents.swift; sourceTree = "<group>"; };
+		A3E5C9C1940376BEA1BB3629 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		AA52DA5A73915D99D168CAE8 /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
+		AE804083907DCBDCB9CB29A4 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AFFCD0DB3F32E5BD79F19F22 /* TestModeRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestModeRunner.swift; sourceTree = "<group>"; };
+		BEDC6140250E6AE139F44884 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		C333940D4AC27D6ADACA69C3 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		D3D0CC00E305DD3D426F9C49 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		D68B8E71075CEB7D40F040DB /* SessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDetailView.swift; sourceTree = "<group>"; };
+		D80C6436261EA88C2DE5DCAC /* PricingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PricingSettingsView.swift; sourceTree = "<group>"; };
+		DE529A00BA70530F014CA391 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		EA96CA8E7FDDD4188E172DA7 /* SystemServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemServices.swift; sourceTree = "<group>"; };
+		EBE731ADE29EDD3A407842E4 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
+		ED385EAC1D2768D94F7AC76F /* IslandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandController.swift; sourceTree = "<group>"; };
+		F26B0255FFF9B3260F5405FA /* AgentIslandProTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentIslandProTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEF969D1AE494D8FF03ECC82 /* JumpService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JumpService.swift; sourceTree = "<group>"; };
+		FF036C32997B44A420DDEBC4 /* IslandGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandGeometry.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A1F9DF4A6954B0F7D143C1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D339CB99A41305D122E8333D /* AgentIslandKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9702281D180DC71DE639FA11 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D20C1E8F638AEEE452F5C2BB /* AgentIslandKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		074670C6EE0CB4186BDB0C43 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FEF969D1AE494D8FF03ECC82 /* JumpService.swift */,
+				AE804083907DCBDCB9CB29A4 /* NotificationService.swift */,
+				EA96CA8E7FDDD4188E172DA7 /* SystemServices.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		2070599FA3C019996AF6AF26 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9BA574558651FC1C78A1B86A /* AgentIslandPro.entitlements */,
+				5234CA3E45345FE9C215B691 /* Assets.xcassets */,
+				290CC9E021EE03517CC1CC59 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		342347ACCD21558F9EF41FB8 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				2157BB324C2BFA096A0E3CEB /* StatusItemController.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		34E109B46819CEF8FB49CFED /* AgentIslandPro */ = {
+			isa = PBXGroup;
+			children = (
+				DC56642F60DBEC0C68966842 /* App */,
+				C3A9322CB3AE95243617AFDC /* Island */,
+				342347ACCD21558F9EF41FB8 /* MenuBar */,
+				2070599FA3C019996AF6AF26 /* Resources */,
+				074670C6EE0CB4186BDB0C43 /* Services */,
+				CC6FB2F88635C90A90517586 /* Support */,
+				EE596CB8109126DA2D1C1F8D /* Views */,
+			);
+			path = AgentIslandPro;
+			sourceTree = "<group>";
+		};
+		59E18831150E38375A23C5E3 /* AgentIslandProTests */ = {
+			isa = PBXGroup;
+			children = (
+				26E3FA6F6BF60A0149C7D345 /* AppLogicTests.swift */,
+				139AB414D3E73CCCF081FF94 /* GoldenPathTests.swift */,
+			);
+			path = AgentIslandProTests;
+			sourceTree = "<group>";
+		};
+		7A69FB9FA7768D0DFD2A0E5C /* AgentIslandProUITests */ = {
+			isa = PBXGroup;
+			children = (
+				7ED6355B38A3C425D7A31A75 /* GoldenPathUITests.swift */,
+			);
+			path = AgentIslandProUITests;
+			sourceTree = "<group>";
+		};
+		879000AB05B7F16B4218750C = {
+			isa = PBXGroup;
+			children = (
+				34E109B46819CEF8FB49CFED /* AgentIslandPro */,
+				59E18831150E38375A23C5E3 /* AgentIslandProTests */,
+				7A69FB9FA7768D0DFD2A0E5C /* AgentIslandProUITests */,
+				8A4D7ECB4E2AC95B2974B39D /* Packages */,
+				A73BEC2D42C1C725D9D4BAEA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8A4D7ECB4E2AC95B2974B39D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				7703A6659FD1DAC9C16003DE /* AgentIslandKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A73BEC2D42C1C725D9D4BAEA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				927A20CDF7135791576F0145 /* AgentIslandPro.app */,
+				F26B0255FFF9B3260F5405FA /* AgentIslandProTests.xctest */,
+				8E6A5286FD7C428DAF3F6D52 /* AgentIslandProUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B637123DCAB61731DDC8F2E9 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D80C6436261EA88C2DE5DCAC /* PricingSettingsView.swift */,
+				6AE7D5A25C1C59B574AD432A /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		B84B5CC29C05A8319F89E7EE /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				D3D0CC00E305DD3D426F9C49 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		C314531B53C9350B1F42EBCA /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				8AC50A576BA2BC556F517B2E /* CostsView.swift */,
+				409128DE1AC56A037601F57D /* HistoryView.swift */,
+				9DE80A5737F7B35FCE84DE1D /* MainView.swift */,
+				630F9BBAE59C2013431BF153 /* OverviewView.swift */,
+				D68B8E71075CEB7D40F040DB /* SessionDetailView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		C3A9322CB3AE95243617AFDC /* Island */ = {
+			isa = PBXGroup;
+			children = (
+				ED385EAC1D2768D94F7AC76F /* IslandController.swift */,
+				FF036C32997B44A420DDEBC4 /* IslandGeometry.swift */,
+				587286AEABF75082104F8A69 /* IslandView.swift */,
+			);
+			path = Island;
+			sourceTree = "<group>";
+		};
+		CC6FB2F88635C90A90517586 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				0460B15157208FC302B3F0AB /* DemoData.swift */,
+				624BB489471A19543627E31C /* ScreenshotRenderer.swift */,
+				AFFCD0DB3F32E5BD79F19F22 /* TestModeRunner.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		DC56642F60DBEC0C68966842 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				005AADBBCB5F49AB928282D8 /* AppDelegate.swift */,
+				A3E5C9C1940376BEA1BB3629 /* AppModel.swift */,
+				C333940D4AC27D6ADACA69C3 /* AppSettings.swift */,
+				AA52DA5A73915D99D168CAE8 /* LaunchOptions.swift */,
+				DE529A00BA70530F014CA391 /* main.swift */,
+				EBE731ADE29EDD3A407842E4 /* MainMenu.swift */,
+				07DDDEC1BAEACB9D36C78435 /* WindowManager.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		ED05107CCE81E3467233078E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BEDC6140250E6AE139F44884 /* MarkdownView.swift */,
+				A2CF30F2AE98C5AA848D3854 /* SessionComponents.swift */,
+				18E1ACA020405A774203218E /* Theme.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		EE596CB8109126DA2D1C1F8D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				ED05107CCE81E3467233078E /* Components */,
+				C314531B53C9350B1F42EBCA /* Main */,
+				B84B5CC29C05A8319F89E7EE /* Onboarding */,
+				B637123DCAB61731DDC8F2E9 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7D8085E1F2BD41602D8EF7D2 /* AgentIslandPro */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BF0B4B0ED2824D46829C4872 /* Build configuration list for PBXNativeTarget "AgentIslandPro" */;
+			buildPhases = (
+				F422A8912116F78FAEFAC77C /* Sources */,
+				DD626EC793838B2F1F100195 /* Resources */,
+				1A1F9DF4A6954B0F7D143C1D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgentIslandPro;
+			packageProductDependencies = (
+				38A768EBBC9984613A30B1BE /* AgentIslandKit */,
+			);
+			productName = AgentIslandPro;
+			productReference = 927A20CDF7135791576F0145 /* AgentIslandPro.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8760F421011AA52E358020D2 /* AgentIslandProUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1542F4793072EED3FE6799C6 /* Build configuration list for PBXNativeTarget "AgentIslandProUITests" */;
+			buildPhases = (
+				F0813EE82F4623E07F28976B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F7589DC246FB18C51B01B0B0 /* PBXTargetDependency */,
+			);
+			name = AgentIslandProUITests;
+			packageProductDependencies = (
+			);
+			productName = AgentIslandProUITests;
+			productReference = 8E6A5286FD7C428DAF3F6D52 /* AgentIslandProUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BB9EED7142FEDAC66D5D9DB1 /* AgentIslandProTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21D1975E2DA46A59A47D0204 /* Build configuration list for PBXNativeTarget "AgentIslandProTests" */;
+			buildPhases = (
+				6862F504BE219965CE78D623 /* Sources */,
+				9702281D180DC71DE639FA11 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				22AB508866A273922B6DAB21 /* PBXTargetDependency */,
+			);
+			name = AgentIslandProTests;
+			packageProductDependencies = (
+				403C5F2706CC57F59ECE6C3B /* AgentIslandKit */,
+			);
+			productName = AgentIslandProTests;
+			productReference = F26B0255FFF9B3260F5405FA /* AgentIslandProTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		436B38B6C25D36B505E4462E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7D8085E1F2BD41602D8EF7D2 = {
+						DevelopmentTeam = DQCG6D4Q9N;
+						ProvisioningStyle = Manual;
+					};
+					8760F421011AA52E358020D2 = {
+						DevelopmentTeam = DQCG6D4Q9N;
+						ProvisioningStyle = Manual;
+						TestTargetID = 7D8085E1F2BD41602D8EF7D2;
+					};
+					BB9EED7142FEDAC66D5D9DB1 = {
+						DevelopmentTeam = DQCG6D4Q9N;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = ADC9FE4BE0D9B056D74B1EA3 /* Build configuration list for PBXProject "AgentIslandPro" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 879000AB05B7F16B4218750C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				784E78E1762D4F9BBF5B42C5 /* XCLocalSwiftPackageReference "AgentIslandKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A73BEC2D42C1C725D9D4BAEA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7D8085E1F2BD41602D8EF7D2 /* AgentIslandPro */,
+				BB9EED7142FEDAC66D5D9DB1 /* AgentIslandProTests */,
+				8760F421011AA52E358020D2 /* AgentIslandProUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DD626EC793838B2F1F100195 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				56308979D8696C039C070745 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6862F504BE219965CE78D623 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				372592804A97C84E641B8B2C /* AppLogicTests.swift in Sources */,
+				9E829BCB8CC686296BC6CEAA /* GoldenPathTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0813EE82F4623E07F28976B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48C0FEBB823D00A77F8C8A86 /* GoldenPathUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F422A8912116F78FAEFAC77C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E47E7AD886787CC04A2010F /* AppDelegate.swift in Sources */,
+				809F40B2CE2921CE877ED40E /* AppModel.swift in Sources */,
+				03AA5A3235A6734ACAD03892 /* AppSettings.swift in Sources */,
+				6808D8276BAD34A6E1CB6225 /* CostsView.swift in Sources */,
+				B1933F1AE3C3CDE3D04C6E5D /* DemoData.swift in Sources */,
+				96214D75F3C3B8887E64D4CA /* HistoryView.swift in Sources */,
+				55C9930CB57D212BA9162B8B /* IslandController.swift in Sources */,
+				E865CD30D93E541447509244 /* IslandGeometry.swift in Sources */,
+				A7DA01C4C1F754A983C521D9 /* IslandView.swift in Sources */,
+				A53FD74285E800C5CA5C9006 /* JumpService.swift in Sources */,
+				2B9EDEF04BACA2AEB603BCB0 /* LaunchOptions.swift in Sources */,
+				32BB3F67D20DB677BA257AB4 /* MainMenu.swift in Sources */,
+				BAF265A0AF5263D5C8F2AE4C /* MainView.swift in Sources */,
+				71FE1E56D4F70DCAE923B215 /* MarkdownView.swift in Sources */,
+				24584548B10ED3DC7CBF813C /* NotificationService.swift in Sources */,
+				8ED5226B5FE41CCE22E090ED /* OnboardingView.swift in Sources */,
+				2D50EDE458006074D39E0462 /* OverviewView.swift in Sources */,
+				EC487D930C3E7FB0811AC36B /* PricingSettingsView.swift in Sources */,
+				BF32634498AFED453AB499D7 /* ScreenshotRenderer.swift in Sources */,
+				84A3039B1EBC59C5C90163D2 /* SessionComponents.swift in Sources */,
+				2BCA806BDAE3B847A2AF5343 /* SessionDetailView.swift in Sources */,
+				EF4EE42E5BBF324B2D7BDB14 /* SettingsView.swift in Sources */,
+				7A029928A64BD2A3100118B9 /* StatusItemController.swift in Sources */,
+				A47CF7728DA3BDB7AA4F24E9 /* SystemServices.swift in Sources */,
+				702F9C9E430BC45F5850BDF1 /* TestModeRunner.swift in Sources */,
+				9C988AC0E28BA03FD917EDC1 /* Theme.swift in Sources */,
+				E464F98A11D7BF35BEF98B7C /* WindowManager.swift in Sources */,
+				F9DC9D8AFCE6A8E41B5D083A /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		22AB508866A273922B6DAB21 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D8085E1F2BD41602D8EF7D2 /* AgentIslandPro */;
+			targetProxy = 07B9A1096F72A7A7A17883C4 /* PBXContainerItemProxy */;
+		};
+		F7589DC246FB18C51B01B0B0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D8085E1F2BD41602D8EF7D2 /* AgentIslandPro */;
+			targetProxy = 44C6442364368C1A62404F2C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0FD0C6AACC2148359693A712 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandProTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agent Island Pro.app/Contents/MacOS/Agent Island Pro";
+			};
+			name = Debug;
+		};
+		21060065DA21751CC6CCC439 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandProUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = AgentIslandPro;
+			};
+			name = Debug;
+		};
+		25CBC211FC30832DF9DB2C95 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AgentIslandPro/Resources/AgentIslandPro.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AgentIslandPro/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandPro;
+				PRODUCT_MODULE_NAME = AgentIslandPro;
+				PRODUCT_NAME = "Agent Island Pro";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		6110314A0B340454CD31FE90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = DQCG6D4Q9N;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		74106803D0D5DA032A36E4BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandProTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agent Island Pro.app/Contents/MacOS/Agent Island Pro";
+			};
+			name = Release;
+		};
+		C3626EC7963D17D2F38E9954 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = DQCG6D4Q9N;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CODE_SIGN_FLAGS = "";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DA90F262DAE0568AAE081A3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandProUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = AgentIslandPro;
+			};
+			name = Release;
+		};
+		DDF7E0738A98D6FF7BA34AC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AgentIslandPro/Resources/AgentIslandPro.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AgentIslandPro/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shoveltowntech.AgentIslandPro;
+				PRODUCT_MODULE_NAME = AgentIslandPro;
+				PRODUCT_NAME = "Agent Island Pro";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1542F4793072EED3FE6799C6 /* Build configuration list for PBXNativeTarget "AgentIslandProUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21060065DA21751CC6CCC439 /* Debug */,
+				DA90F262DAE0568AAE081A3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21D1975E2DA46A59A47D0204 /* Build configuration list for PBXNativeTarget "AgentIslandProTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0FD0C6AACC2148359693A712 /* Debug */,
+				74106803D0D5DA032A36E4BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADC9FE4BE0D9B056D74B1EA3 /* Build configuration list for PBXProject "AgentIslandPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3626EC7963D17D2F38E9954 /* Debug */,
+				6110314A0B340454CD31FE90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BF0B4B0ED2824D46829C4872 /* Build configuration list for PBXNativeTarget "AgentIslandPro" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25CBC211FC30832DF9DB2C95 /* Debug */,
+				DDF7E0738A98D6FF7BA34AC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		784E78E1762D4F9BBF5B42C5 /* XCLocalSwiftPackageReference "AgentIslandKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = AgentIslandKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		38A768EBBC9984613A30B1BE /* AgentIslandKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AgentIslandKit;
+		};
+		403C5F2706CC57F59ECE6C3B /* AgentIslandKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AgentIslandKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 436B38B6C25D36B505E4462E /* Project object */;
+}

@@ -1,0 +1,14 @@
+.DS_Store
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+dist/
+release/
+*.dmg
+*.p8
+.hallmark/
+docs/.hallmark/

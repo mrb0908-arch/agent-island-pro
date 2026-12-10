@@ -1,0 +1,54 @@
+{
+  "sessionId": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+  "projectHash": "c73940dd35c488e24ac4f23c83fcb2fc593332ee2ab49b500dcee62dc0042378",
+  "startTime": "2026-12-03T16:00:00.000Z",
+  "lastUpdated": "2026-12-03T16:01:00.000Z",
+  "messages": [
+    {
+      "id": "m1",
+      "timestamp": "2026-12-03T16:00:00.000Z",
+      "type": "user",
+      "content": "Make the hero section responsive"
+    },
+    {
+      "id": "m2",
+      "timestamp": "2026-12-03T16:00:20.000Z",
+      "type": "gemini",
+      "content": "Updating the styles.",
+      "model": "gemini-3.1-pro-preview",
+      "tokens": {
+        "input": 9000,
+        "output": 300,
+        "cached": 4000,
+        "thoughts": 120,
+        "tool": 0,
+        "total": 9420
+      },
+      "toolCalls": [
+        {
+          "id": "tc1",
+          "name": "replace",
+          "args": {
+            "file_path": "/Users/demo/Projects/site/styles.css"
+          },
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "timestamp": "2026-12-03T16:01:00.000Z",
+      "type": "gemini",
+      "content": "Done. The hero now stacks on small screens.",
+      "model": "gemini-3.1-pro-preview",
+      "tokens": {
+        "input": 9500,
+        "output": 200,
+        "cached": 9000,
+        "thoughts": 0,
+        "tool": 0,
+        "total": 9700
+      }
+    }
+  ]
+}

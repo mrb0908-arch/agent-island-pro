@@ -1,0 +1,102 @@
+# Agent Island Pro
+
+A Mac app that shows every Claude Code, Codex and Gemini CLI session under the notch: which ones are working, which one is waiting for you, and what each one has cost. It reads the logs your agents already write, on your Mac, and makes no network calls.
+
+Version 1.0.0 · macOS 14 Sonoma or later · Apple silicon and Intel (one universal app)
+
+![The island open under the notch](screenshots/1-island.png)
+
+## What it does
+
+- **Finds your sessions.** Watches `~/.claude/projects`, `~/.codex/sessions` and `~/.gemini/tmp` (plus their alternate locations) with FSEvents, and lists running `claude`, `codex` and `gemini` processes. Logs are read incrementally: each file is read from where it was left, never from the start again.
+- **Knows each session's state.** Working, waiting for input, done or error, with the project, the model, the last activity, token counts and an estimated cost.
+- **The island.** A black pill under the notch (top centre on Macs without one) that counts active agents and opens on hover or click to list every session. Waiting sessions go to the top. `⌘⇧A` shows or hides it.
+- **Menu bar.** The same list behind a menu bar icon, with "Mute 1 hour".
+- **Main window.** An overview, a searchable history of every session found on the Mac, and a costs view with a daily chart (Swift Charts) by agent and by model over 7, 30 or 90 days.
+- **Two notifications, no others.** One when a session finishes, and one when a session has waited for input for more than 3 minutes (the threshold can be changed). Mute for one hour from the menu bar or from the notification itself.
+- **Jump to the session.** Click a session (or its notification) to bring its window forward. Terminal and iTerm2 switch to the exact tab through their AppleScript dictionaries; other apps (Ghostty, Warp, VS Code, Cursor, T3 Code and more) have the window whose title names the project raised through the Accessibility API. Nothing clicks, types or moves the mouse. If Accessibility is not allowed yet, a one-time screen explains how to allow it.
+- **Summaries.** When a session finishes, a Markdown summary (prompt, duration, tokens, cost, files changed) is written to `~/Documents/AgentIsland/Summaries` and shown in History.
+- **Settings.** A pricing table editor, watched folders, notification rules, Open at Login. Onboarding is three short steps.
+
+| | |
+| --- | --- |
+| ![History with a summary](screenshots/2-history.png) | ![Costs by day and model](screenshots/3-costs.png) |
+| ![Menu bar list](screenshots/4-menu-bar.png) | |
+
+## Install
+
+1. Download `AgentIslandPro-1.0.0.dmg` from the [v1.0.0 release](https://github.com/mrb0908-arch/agent-island-pro/releases/tag/v1.0.0).
+2. Open it and drag **Agent Island Pro** to **Applications**.
+3. The app is signed with a Developer ID but not yet notarized, so macOS blocks the first open. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. After that it opens normally.
+
+## Privacy
+
+Everything stays on the Mac. The app reads agent logs, never writes to the agents' folders, and has no networking code: no account, no analytics, no update checks. Its own data lives in `~/Library/Application Support/Agent Island Pro` (an index of read positions and the editable `pricing.json`) and summaries go to `~/Documents/AgentIsland/Summaries`.
+
+## Costs
+
+Costs are estimates: token counts from the logs multiplied by the prices in `pricing.json`, in US dollars per million tokens. The table ships with list prices for the Claude, GPT and Gemini models these agents use, and can be edited in **Settings → Pricing** (or in any text editor). A model name matches its row exactly or by its longest known prefix, so dated model ids still find their price. Rows marked as estimates (prices not published when the table was written) make a session show "some prices guessed"; a model missing from the table is listed as unpriced rather than guessed.
+
+## Build from source
+
+Built with Xcode 27.2 (Swift 5 language mode) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.46; other recent versions were not tried.
+
+```sh
+xcodegen generate
+open AgentIslandPro.xcodeproj          # or build from the command line:
+xcodebuild -project AgentIslandPro.xcodeproj -scheme AgentIslandPro -configuration Release build
+```
+
+The parsing, status, cost, notification and summary logic is a Swift package, `AgentIslandKit`, with its own tests.
+
+## Tests
+
+```sh
+# Core logic: parsers, status, pricing, notifications, summaries, the monitor
+cd AgentIslandKit && swift test
+
+# App logic and the golden path (runs inside the app, in test mode)
+xcodebuild -project AgentIslandPro.xcodeproj -scheme AgentIslandPro \
+  -destination 'platform=macOS,arch=arm64' test -only-testing:AgentIslandProTests
+
+# The golden-path UI test (needs Automation Mode, see BLOCKED.md)
+xcodebuild -project AgentIslandPro.xcodeproj -scheme AgentIslandPro \
+  -destination 'platform=macOS,arch=arm64' test -only-testing:AgentIslandProUITests
+```
+
+### Test mode
+
+`--test-mode` runs the golden path against a scripted session in a temporary folder: the app launches, a session appears, it goes from working to waiting to done, the waiting reminder and the finish notification fire (recorded, not shown), and a summary is written. Nothing in your real folders is touched.
+
+```sh
+"Agent Island Pro.app/Contents/MacOS/Agent Island Pro" --test-mode --exit-when-done --test-report /tmp/golden.json
+```
+
+The exit code is 0 when every step passed, and the JSON report lists each step.
+
+## Screenshots
+
+The images in `screenshots/` and `docs/assets/` are drawn by the app itself from built-in demo data, off screen:
+
+```sh
+"Agent Island Pro.app/Contents/MacOS/Agent Island Pro" --screenshots screenshots
+"Agent Island Pro.app/Contents/MacOS/Agent Island Pro" --captures docs/assets
+```
+
+## Release
+
+`scripts/release.sh` runs both test suites, archives a universal Release build, exports it with the Developer ID certificate, runs the golden path on the exported app, builds and signs the DMG, notarizes and staples it when a `notarytool` keychain profile named `AgentIslandNotary` exists, and writes `dist/AgentIslandPro-<version>.dmg` with its SHA-256.
+
+## Layout
+
+```
+AgentIslandKit/      Swift package: discovery, parsing, status, pricing, notifications, summaries
+AgentIslandPro/      The app: island, menu bar, windows, settings, jump, notifications
+AgentIslandProTests/ App logic and golden-path tests
+AgentIslandProUITests/ Golden-path UI test
+docs/                Landing page (static, no outside requests)
+scripts/             Asset generator, release script, export options
+screenshots/         App-rendered screenshots
+```
+
+© 2026 Shovel Town Tech. All rights reserved. Not affiliated with Anthropic, OpenAI or Google.

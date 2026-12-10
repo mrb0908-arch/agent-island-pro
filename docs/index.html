@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Island Pro: your coding agents under the notch</title>
+<meta name="description" content="A Mac app that shows every Claude Code, Codex and Gemini CLI session under the notch, tells you when one is waiting, and tracks what each one costs.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/chivo-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="Agent Island Pro, back to the top"><img src="assets/icon-64.png" width="32" height="32" alt="">Agent Island Pro</a>
+    <div class="nav__end">
+      <p class="keys"><span class="keys__cells"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>A</kbd></span><span class="keys__label">shows or hides the island</span></p>
+      <ul class="nav__links">
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <figure class="hero__island" data-slot="island" data-kind="product" data-alt="The island open under the notch, listing five agent sessions">
+      <img src="assets/island.png" width="468" height="348" fetchpriority="high" alt="The open island: weather-app is waiting, marketing-site and api-server are working, ios-checkout hit an error and data-pipeline is done. Today’s spend reads $7.64.">
+    </figure>
+    <div class="container hero__text">
+      <h1 id="hero-h">Your agents, live under the notch.</h1>
+      <p class="lead">See which Claude Code, Codex or Gemini session is waiting for you.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/mrb0908-arch/agent-island-pro/releases/download/v1.0.0/AgentIslandPro-1.0.0.dmg">Download for Mac <span class="btn__size">2.7 MB</span></a>
+        <a class="btn" href="#pro">Buy Pro, $29</a>
+      </div>
+      <small>macOS 14 or later, Apple silicon and Intel</small>
+    </div>
+  </section>
+
+  <section class="compare" aria-labelledby="compare-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="compare-h">What does the island change?</h2>
+        <p class="lead">One agent stops to ask. The same morning, twice.</p>
+      </div>
+      <div class="compare__grid">
+        <div class="board">
+          <h3>Without it</h3>
+          <ol>
+            <li><time datetime="10:02">10:02</time><span>weather-app asks to edit a test file.</span></li>
+            <li><time datetime="10:03">10:03</time><span>You are reviewing code two windows away.</span></li>
+            <li><time datetime="10:31">10:31</time><span>You check the tab. It waited 29&nbsp;minutes.</span></li>
+          </ol>
+        </div>
+        <div class="board board--ink">
+          <h3>With it</h3>
+          <ol>
+            <li><time datetime="10:02">10:02</time><span>The island puts weather-app on top: waiting.</span></li>
+            <li><time datetime="10:05">10:05</time><span>One notification: waiting for 3&nbsp;minutes.</span></li>
+            <li><time datetime="10:05">10:05</time><span>You click it. That Terminal tab comes forward.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens" id="screens" aria-labelledby="screens-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="screens-h">Where else does it show up?</h2>
+      </div>
+      <div class="switch" data-switch>
+        <div class="tabs" role="tablist" aria-label="Screens">
+          <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="true">In another app</button>
+          <button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">When one finishes</button>
+          <button type="button" role="tab" id="tab-costs" aria-controls="panel-costs" aria-selected="false" tabindex="-1">When the bill comes</button>
+        </div>
+        <div class="panel grid12" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" tabindex="0">
+          <div class="panel__text">
+            <h3>The menu bar</h3>
+            <p>The same list behind a menu bar icon, with mute for one hour.</p>
+          </div>
+          <figure class="shot shot--native" data-slot="screen-menu" data-kind="product" data-alt="The menu bar list of agent sessions">
+            <img src="assets/menu-bar.png" srcset="assets/menu-bar.png 2x" width="380" height="352" loading="lazy" alt="The menu bar list: five sessions with their status, time and cost, and $7.64 spent today.">
+          </figure>
+        </div>
+        <div class="panel grid12" role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0">
+          <div class="panel__text">
+            <h3>History and summaries</h3>
+            <p>Every session gets its model, tokens, files changed and a Markdown summary in your Documents folder.</p>
+          </div>
+          <figure class="shot" data-slot="screen-history" data-kind="product" data-alt="The history window with a finished session open">
+            <img src="assets/history.png" width="1180" height="700" loading="lazy" alt="The history window: a list of sessions on the left, and data-pipeline open on the right with its tokens, one changed file and its summary.">
+          </figure>
+        </div>
+        <div class="panel grid12" role="tabpanel" id="panel-costs" aria-labelledby="tab-costs" tabindex="0">
+          <div class="panel__text">
+            <h3>Costs</h3>
+            <p>Spend per day, per agent and per model, over 7, 30 or 90 days.</p>
+          </div>
+          <figure class="shot" data-slot="screen-costs" data-kind="product" data-alt="The costs window in dark mode">
+            <img src="assets/costs.png" width="1180" height="700" loading="lazy" alt="The costs window in dark mode: $167.36 over 30 days, a bar for each day split by agent, and spend by model.">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="needs" id="needs" aria-labelledby="needs-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="needs-h">What does it need?</h2>
+        <p class="lead">A Mac, and the logs your agents already write.</p>
+      </div>
+      <table class="spec">
+        <thead><tr><th scope="col">Needs</th><th scope="col">Detail</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mac</th><td>macOS 14 Sonoma or later, Apple silicon or Intel, notch or not</td><td>required</td></tr>
+          <tr><th scope="row">Agents</th><td>Claude Code, Codex and Gemini CLI logs in <code>~/.claude</code>, <code>~/.codex</code> and <code>~/.gemini</code></td><td>read only</td></tr>
+          <tr><th scope="row">Permissions</th><td>Notifications, Accessibility and Automation, asked when first needed</td><td>optional</td></tr>
+          <tr><th scope="row">Network</th><td>None: no account, no analytics, no update checks</td><td>none</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="pro-h">
+    <div class="container grid12 pro__grid">
+      <div class="pro__text">
+        <h2 id="pro-h">What does Pro cost?</h2>
+        <p class="lead">Checkout <span class="fill" data-fill="checkout">opens soon</span>. Until then, the download is the whole app.</p>
+      </div>
+      <p class="plate"><span class="plate__figure">$29</span><span class="plate__label">Agent Island Pro</span></p>
+    </div>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="questions-h">
+    <div class="container grid12">
+      <div class="head">
+        <h2 id="questions-h">What else should you know?</h2>
+      </div>
+      <div class="qa">
+        <div class="qa__row"><h3>How does it know one is waiting?</h3><p>A finished turn, a question or a pending edit in the agent’s log, while the agent still runs.</p></div>
+        <div class="qa__row"><h3>How exact are the costs?</h3><p>Estimates: tokens from the logs, prices from a table you can edit.</p></div>
+        <div class="qa__row"><h3>Why does macOS stop the first open?</h3><p>1.0 is signed, not yet notarized. Open it once via System Settings, Privacy &amp; Security, Open Anyway.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="download" aria-labelledby="download-h">
+    <div class="container grid12 close__grid">
+      <div class="close__text">
+        <h2 id="download-h">Is one of yours waiting now?</h2>
+        <p class="lead">Open the app and look up at the notch.</p>
+        <a class="btn btn--primary" href="https://github.com/mrb0908-arch/agent-island-pro/releases/download/v1.0.0/AgentIslandPro-1.0.0.dmg">Download for Mac <span class="btn__size">2.7 MB</span></a>
+        <small>Version 1.0.0. The checksum is in the <a class="nowrap" href="https://github.com/mrb0908-arch/agent-island-pro/releases/tag/v1.0.0">release notes</a>.</small>
+      </div>
+      <figure class="shot" data-slot="screen-overview" data-kind="product" data-alt="The overview window">
+        <img src="assets/overview.png" width="1180" height="700" loading="lazy" alt="The overview window: 3 sessions running, $7.64 spent today, and the last 14 days of spend.">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container grid12">
+    <div class="footer__letter">
+      <p>Thanks for reading. Agent Island Pro reads a few files on your Mac, writes summaries to your Documents folder, and sends nothing anywhere.</p>
+      <p class="footer__sign">Shovel Town Tech<br><time datetime="2026-12">December 2026</time></p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="https://github.com/mrb0908-arch/agent-island-pro/releases/download/v1.0.0/AgentIslandPro-1.0.0.dmg">Download 1.0.0</a></li>
+      <li><a href="https://github.com/mrb0908-arch/agent-island-pro/releases/tag/v1.0.0">Release notes</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+    <p class="footer__legal"><small>© 2026 Shovel Town Tech. Not affiliated with Anthropic, OpenAI or Google.</small></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-switch]').forEach((root) => {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const select = (i, focus) => {
+    tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i, false));
+    t.addEventListener('keydown', (e) => {
+      const last = tabs.length - 1;
+      const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+      if (next !== undefined) { e.preventDefault(); select(next, true); }
+    });
+  });
+  select(0, false);
+});
+</script>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
